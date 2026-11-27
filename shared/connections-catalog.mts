@@ -224,6 +224,17 @@ const REAL_TOOLS = [
     check: { tool: 'get_me', args: {}, things: null },
   }),
   signIn({ id: 'sentry', name: 'Sentry', group: 'work', address: 'https://mcp.sentry.dev/mcp', ...youChoose }),
+  // Every model run and tools_run is billed to the person's account, so each one
+  // is a write and waits for a yes. Lookups and the balance are free.
+  tool({
+    id: 'aimlapi', name: 'AI/ML API', group: 'work', address: 'https://mcp.aimlapi.com/mcp', access: ACCESS.KEY, registration: 'none',
+    needs: 'This takes an API key from your AI/ML API account, under Keys. Model and tool lookups and the balance are free; chat, image, video, speech, embeddings and tool runs are billed to that account.',
+    hint: 'Make a key at aimlapi.com/app/keys.',
+    said: { reads: 'Models, tools, prices and your balance', writes: 'Paid model and tool runs' },
+    reads: ['ping', 'account_balance', 'account_usage', 'models_list', 'models_search', 'models_compare', 'model_get', 'models_find_best', 'jev_model_search', 'jev_tool_search', 'tools_search', 'tools_inspect', 'tools_run_status', 'job_status', 'job_result'],
+    writes: ['llm_chat', 'embeddings_create', 'image_generate', 'image_edit', 'video_generate', 'audio_generate', 'speech_generate', 'speech_transcribe', 'document_ocr', 'tools_run'],
+    check: { tool: 'account_balance', args: {}, things: null },
+  }),
   ownClient({
     id: 'asana', name: 'Asana', group: 'work', address: 'https://mcp.asana.com/v2/mcp', ...youChoose,
     needs: 'Asana does not let apps register themselves. Make an app in the Asana developer console, then paste its client ID and secret here.',

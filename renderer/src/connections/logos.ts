@@ -1,6 +1,7 @@
 // The tools' own logos in colour, one file per catalogue id. From gilbarbara/logos
 // (CC0), stripped of editor metadata; HubSpot and Stripe, which it has only as
-// wordmarks, are the Simple Icons (CC0) marks in their brand colours.
+// wordmarks, are the Simple Icons (CC0) marks in their brand colours. AI/ML API's
+// mark is from aimlapi.com, in its brand colours.
 // Vite fills import.meta.glob in at build time; a bundle made any other way
 // (a test's esbuild page) has none, and gets no logos rather than a page that
 // will not load.
